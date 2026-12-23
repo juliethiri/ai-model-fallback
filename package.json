@@ -1,6 +1,6 @@
 {
   "name": "ai-model-fallback",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared provider metadata and named model fallback chains for projects that call LLMs.",
   "repository": {
     "type": "git",

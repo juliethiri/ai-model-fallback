@@ -116,7 +116,7 @@ test("retired model IDs are absent from every chain", () => {
 
 test("research worker chain exposes ordered OpenCode model IDs", () => {
   assert.deepEqual(openCodeModelsFor("research-worker"), [
-    "google/gemini-3.5-flash-lite",
+    "google/gemini-3.1-flash-lite",
     "openrouter/openrouter/free",
   ]);
   for (const entry of getChain("research-worker")) {
