@@ -1,0 +1,140 @@
+{
+    "schemaVersion": 1,
+    "providers": {
+        "azure-openai": {
+            "id": "azure-openai",
+            "label": "AzureOpenAI",
+            "displayName": "Azure OpenAI",
+            "api": "azure-openai",
+            "chatAuth": "api-key",
+            "keyEnv": ["AZURE_OPENAI_API_KEY"],
+            "endpointEnv": "AZURE_OPENAI_ENDPOINT",
+            "deploymentEnv": "AZURE_OPENAI_CHAT_DEPLOYMENT",
+            "defaultDeployment": "gpt-4o",
+            "apiVersion": "2024-02-01",
+            "dataNote": "Firm-data policy may restrict this provider to Azure only. Confirm the deployment, region and account terms."
+        },
+        "groq": {
+            "id": "groq",
+            "label": "Groq",
+            "displayName": "Groq",
+            "api": "openai-chat",
+            "chatAuth": "bearer",
+            "keyEnv": ["GROQ_API_KEY"],
+            "chatUrl": "https://api.groq.com/openai/v1/chat/completions",
+            "modelsUrl": "https://api.groq.com/openai/v1/models",
+            "dataNote": "Confirm account terms, retention and training controls before sending personal, firm or requester data."
+        },
+        "gemini": {
+            "id": "gemini",
+            "label": "Gemini",
+            "displayName": "Google Gemini",
+            "api": "gemini",
+            "chatAuth": "bearer",
+            "generateAuth": "x-goog-api-key",
+            "keyEnv": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"],
+            "chatUrl": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            "generateUrl": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            "modelsUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+            "openCodeProvider": "google",
+            "dataNote": "Google's unpaid Gemini terms forbid personal information and require Paid Services for UK API clients. Confirm a paid project, region and retention before personal, firm or requester data."
+        },
+        "openrouter": {
+            "id": "openrouter",
+            "label": "OpenRouter",
+            "displayName": "OpenRouter",
+            "api": "openai-chat",
+            "chatAuth": "bearer",
+            "keyEnv": ["OPENROUTER_API_KEY"],
+            "chatUrl": "https://openrouter.ai/api/v1/chat/completions",
+            "modelsUrl": "https://openrouter.ai/api/v1/models",
+            "keyUrl": "https://openrouter.ai/api/v1/key",
+            "openCodeProvider": "openrouter",
+            "dataNote": "Free routing can reach providers that retain or train on data. Configure ZDR-only or approved endpoints before personal, firm or requester data."
+        },
+        "deepseek": {
+            "id": "deepseek",
+            "label": "DeepSeek",
+            "displayName": "DeepSeek",
+            "api": "openai-chat",
+            "chatAuth": "bearer",
+            "keyEnv": ["DEEPSEEK_API_KEY"],
+            "chatUrl": "https://api.deepseek.com/chat/completions",
+            "modelsUrl": "https://api.deepseek.com/models",
+            "keyUrl": "https://api.deepseek.com/user/balance",
+            "dataNote": "Confirm account balance, terms, region and retention before sending personal, firm or requester data."
+        }
+    },
+    "chains": {
+        "general-chat": {
+            "description": "General-purpose text and JSON generation.",
+            "models": [
+                { "provider": "groq", "model": "openai/gpt-oss-120b" },
+                { "provider": "groq", "model": "openai/gpt-oss-20b" },
+                { "provider": "groq", "model": "qwen/qwen3.8-27b" },
+                { "provider": "gemini", "model": "gemini-3.6-flash" },
+                { "provider": "gemini", "model": "gemini-3.5-flash" },
+                { "provider": "gemini", "model": "gemini-3.5-flash-lite" },
+                { "provider": "gemini", "model": "gemini-3.1-flash-lite" },
+                { "provider": "gemini", "model": "gemini-2.5-pro" },
+                { "provider": "gemini", "model": "gemini-2.5-flash" },
+                { "provider": "gemini", "model": "gemini-2.5-flash-lite" },
+                { "provider": "openrouter", "model": "openrouter/free" },
+                { "provider": "deepseek", "model": "deepseek-flash" }
+            ]
+        },
+        "smart-match": {
+            "description": "Shortlisting narrative for Smart Match.",
+            "models": [
+                { "provider": "groq", "model": "openai/gpt-oss-20b" },
+                { "provider": "gemini", "model": "gemini-2.5-flash" },
+                { "provider": "openrouter", "model": "openrouter/free" },
+                { "provider": "deepseek", "model": "deepseek-flash" }
+            ]
+        },
+        "firm-narrative": {
+            "description": "Firm-data narrative and processor generation, Azure-first.",
+            "models": [
+                { "provider": "azure-openai", "model": "gpt-4o" },
+                { "provider": "groq", "model": "openai/gpt-oss-120b" },
+                { "provider": "openrouter", "model": "anthropic/claude-sonnet-4.6" },
+                { "provider": "deepseek", "model": "deepseek-flash" },
+                { "provider": "gemini", "model": "gemini-2.5-flash" }
+            ]
+        },
+        "firm-report": {
+            "description": "Firm-data report-layer generation without Azure.",
+            "models": [
+                { "provider": "groq", "model": "openai/gpt-oss-120b" },
+                { "provider": "openrouter", "model": "anthropic/claude-sonnet-4.6" },
+                { "provider": "deepseek", "model": "deepseek-flash" },
+                { "provider": "gemini", "model": "gemini-2.5-flash" }
+            ]
+        },
+        "firm-assistant": {
+            "description": "Firm-data assistant ordering: Azure, then Groq, Gemini, DeepSeek and OpenRouter.",
+            "models": [
+                { "provider": "azure-openai", "model": "gpt-4o" },
+                { "provider": "groq", "model": "openai/gpt-oss-120b" },
+                { "provider": "gemini", "model": "gemini-2.5-flash" },
+                { "provider": "deepseek", "model": "deepseek-flash" },
+                { "provider": "openrouter", "model": "anthropic/claude-sonnet-4.6" }
+            ]
+        },
+        "research-worker": {
+            "description": "Restricted OpenCode research worker chain.",
+            "models": [
+                {
+                    "provider": "gemini",
+                    "model": "gemini-3.5-flash-lite",
+                    "openCodeModel": "google/gemini-3.5-flash-lite"
+                },
+                {
+                    "provider": "openrouter",
+                    "model": "openrouter/free",
+                    "openCodeModel": "openrouter/openrouter/free"
+                }
+            ]
+        }
+    }
+}

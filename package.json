@@ -1,0 +1,36 @@
+{
+  "name": "ai-model-fallback",
+  "version": "0.1.0",
+  "description": "Shared provider metadata and named model fallback chains for projects that call LLMs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juliethiri/ai-model-fallback.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./registry.json": "./dist/registry.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
